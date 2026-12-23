@@ -34,7 +34,7 @@ private func ui(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
 private func face(_ f: Face, _ size: CGFloat) -> Font { .custom(f.id, fixedSize: size) }
 
 @main
-struct LFSApp: App {
+struct LiberpeekApp: App {
     @StateObject private var model = Model()
     @AppStorage("appearance") private var appearance = Appearance.light
 
@@ -43,7 +43,7 @@ struct LFSApp: App {
     }
 
     var body: some Scene {
-        Window("LFS", id: "main") {
+        Window("Liberpeek", id: "main") {
             ContentView(model: model)
                 .frame(width: 1280)
                 .frame(maxHeight: .infinity, alignment: .top)
@@ -344,10 +344,40 @@ struct Detail: View {
                             .overlay(alignment: .bottom) { hairline.frame(height: 1) }
                         }
                     }
+                    LicenseBox(face: current)
                 }
                 .padding(32)
             }
         }
+    }
+}
+
+struct LicenseBox: View {
+    let face: Face
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("라이선스").font(ui(14, .bold)).opacity(0.5)
+            ForEach(licenseInfo(face.id), id: \.label) { row in
+                HStack(alignment: .firstTextBaseline, spacing: 16) {
+                    Text(row.label).opacity(0.5).frame(width: 96, alignment: .leading)
+                    if let value = row.value, row.label == "링크", let url = webURL(value) {
+                        Link(destination: url) { Text(value).underline() }.foregroundStyle(ink)
+                    } else {
+                        Text(row.value ?? "폰트 파일에 정보 없음")
+                            .opacity(row.value == nil ? 0.4 : 1)
+                            .textSelection(.enabled)
+                    }
+                }
+            }
+            Text("폰트 파일에 담긴 정보입니다. 정확한 사용 조건은 제작사에서 확인해 주세요.")
+                .font(ui(8)).opacity(0.4)
+        }
+        .font(ui(12))
+        .padding(.horizontal, 20).padding(.vertical, 16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(boxColor, in: RoundedRectangle(cornerRadius: 8))
+        .overlay(RoundedRectangle(cornerRadius: 8).stroke(hairline))
     }
 }
 

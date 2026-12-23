@@ -177,7 +177,24 @@ func installFonts(_ urls: [URL], into folder: URL = userFonts, replace: (String)
     return (added, skipped, failed)
 }
 
-/// `LFS --selfcheck`
+/// What the font file says about itself; nil where it says nothing.
+func licenseInfo(_ postScript: String) -> [(label: String, value: String?)] {
+    let font = CTFontCreateWithName(postScript as CFString, 12, nil)
+    return [("저작권", kCTFontCopyrightNameKey), ("제작사", kCTFontManufacturerNameKey),
+            ("라이선스", kCTFontLicenseNameKey), ("링크", kCTFontLicenseURLNameKey)].map { label, key in
+        let value = CTFontCopyName(font, key) as String?
+        return (label, value?.isEmpty == false ? value : nil)
+    }
+}
+
+/// Only web addresses become links: the text comes from the font file.
+func webURL(_ text: String) -> URL? {
+    let address = text.hasPrefix("www.") ? "https://" + text : text
+    guard address.hasPrefix("https://") || address.hasPrefix("http://") else { return nil }
+    return URL(string: address)
+}
+
+/// `Liberpeek --selfcheck`
 func selfCheck() {
     precondition(classify(name: "PT Sans", traits: 0) == .sans)
     precondition(classify(name: "Nanum Myeongjo", traits: 0) == .serif)
@@ -200,5 +217,7 @@ func selfCheck() {
     precondition(rejected.added.isEmpty && rejected.failed.count == 2)
     let duplicate = installFonts([URL(fileURLWithPath: "/System/Library/Fonts/Monaco.ttf")], into: target) { _ in false }
     precondition(duplicate.skipped == ["Monaco.ttf"] && duplicate.added.isEmpty)
+    precondition(webURL("www.example.com")?.scheme == "https" && webURL("file:///etc/hosts") == nil)
+    precondition(licenseInfo("AppleSDGothicNeo-Regular").count == 4)
     print("selfcheck ok: \(all.count) families")
 }
