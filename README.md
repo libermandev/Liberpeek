@@ -2,7 +2,7 @@
 
 **한국어** | [English](README.en.md)
 
-<img src="docs/banner.svg" width="100%" alt="Liberpeek 배너">
+<img src="docs/banner.png" width="100%" alt="Liberpeek 배너">
 
 Mac에 설치된 서체를 원하는 문구로 미리 보고, 스타일별로 분류해 찾는 macOS 앱입니다.
 정식 이름은 **Liberman’s TypeFace Searching System**입니다.

@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English**
 
-<img src="docs/banner.svg" width="100%" alt="Liberpeek banner">
+<img src="docs/banner.png" width="100%" alt="Liberpeek banner">
 
 A macOS app that previews the fonts installed on your Mac with your own text and sorts them by style.
 Its full name is **Liberman’s TypeFace Searching System**.
