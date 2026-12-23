@@ -23,7 +23,7 @@ Mac에 설치된 서체를 원하는 문구로 미리 보고, 스타일별로 �
 
 ## 다운로드
 
-Apple Silicon Mac용 설치 파일을 [GitHub Releases](https://github.com/libermandev/LFS/releases/latest)에서 내려받습니다.
+Apple Silicon Mac용 설치 파일을 [GitHub Releases](https://github.com/libermandev/Liberpeek/releases/latest)에서 내려받습니다.
 
 1. `Liberpeek.dmg`를 내려받아 엽니다.
 2. `Liberpeek`을 `Applications` 폴더로 끌어다 놓습니다.
@@ -32,8 +32,8 @@ Apple Silicon Mac용 설치 파일을 [GitHub Releases](https://github.com/liber
 ## 직접 빌드
 
 ```bash
-git clone https://github.com/libermandev/LFS.git
-cd LFS
+git clone https://github.com/libermandev/Liberpeek.git
+cd Liberpeek
 ./build.sh
 cp -R Liberpeek.app /Applications/
 ```

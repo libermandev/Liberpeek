@@ -25,7 +25,7 @@ The app's interface is in Korean.
 
 ## Download
 
-Get the installer for Apple Silicon Macs from [GitHub Releases](https://github.com/libermandev/LFS/releases/latest).
+Get the installer for Apple Silicon Macs from [GitHub Releases](https://github.com/libermandev/Liberpeek/releases/latest).
 
 1. Download and open `Liberpeek.dmg`.
 2. Drag `Liberpeek` to the `Applications` folder.
@@ -34,8 +34,8 @@ Get the installer for Apple Silicon Macs from [GitHub Releases](https://github.c
 ## Build from source
 
 ```bash
-git clone https://github.com/libermandev/LFS.git
-cd LFS
+git clone https://github.com/libermandev/Liberpeek.git
+cd Liberpeek
 ./build.sh
 cp -R Liberpeek.app /Applications/
 ```
